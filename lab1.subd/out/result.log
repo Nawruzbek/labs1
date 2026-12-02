@@ -1,0 +1,119 @@
+mysql -u root lab1_subd < sql/01_select.sql
+Kod_klienta	Familiya	Imya	Otchestvo	Gorod	Telefon	Data_rozhd	Summa_pokupok
+1	Ivanov	Ivan	Ivanovich	Moscow	+7-900-111-11-11	1990-05-12	15000.00
+2	Petrov	Petr	Petrovich	Moscow	+7-900-222-22-22	1985-11-03	8200.50
+3	Sidorov	Sidor	NULL	Kazan	+7-900-333-33-33	1998-02-20	0.00
+4	Ivanova	Anna	Sergeevna	Moscow	+7-900-444-44-44	1992-07-15	43000.00
+5	Kuznetsov	Oleg	Andreevich	SPb	+7-900-555-55-55	1979-09-09	7500.00
+6	Smirnova	Elena	Viktorovna	Kazan	+7-900-666-66-66	2000-01-01	12000.00
+7	Petrov	Pavel	Petrovich	SPb	+7-900-777-77-77	1988-03-30	9800.00
+8	Fedorov	Fedor	NULL	Moscow	NULL	1995-12-25	500.00
+Familiya	Imya	Gorod
+Ivanov	Ivan	Moscow
+Petrov	Petr	Moscow
+Sidorov	Sidor	Kazan
+Ivanova	Anna	Moscow
+Kuznetsov	Oleg	SPb
+Smirnova	Elena	Kazan
+Petrov	Pavel	SPb
+Fedorov	Fedor	Moscow
+Фамилия	Имя	Город
+Ivanov	Ivan	Moscow
+Petrov	Petr	Moscow
+Sidorov	Sidor	Kazan
+Ivanova	Anna	Moscow
+Kuznetsov	Oleg	SPb
+Smirnova	Elena	Kazan
+Petrov	Pavel	SPb
+Fedorov	Fedor	Moscow
+Kod_klienta	Familiya	Imya	Gorod
+1	Ivanov	Ivan	Moscow
+2	Petrov	Petr	Moscow
+4	Ivanova	Anna	Moscow
+8	Fedorov	Fedor	Moscow
+Familiya	Imya	Gorod	Summa_pokupok
+Ivanov	Ivan	Moscow	15000.00
+Ivanova	Anna	Moscow	43000.00
+mysql -u root lab1_subd < sql/02_select_add.sql
+Familiya	Imya	Summa_pokupok	Bonus
+Ivanov	Ivan	15000.00	1500.0000
+Petrov	Petr	8200.50	820.0500
+Sidorov	Sidor	0.00	0.0000
+Ivanova	Anna	43000.00	4300.0000
+Kuznetsov	Oleg	7500.00	750.0000
+Smirnova	Elena	12000.00	1200.0000
+Petrov	Pavel	9800.00	980.0000
+Fedorov	Fedor	500.00	50.0000
+Kod_klienta	FIO	Gorod
+1	Ivanov Ivan Ivanovich	Moscow
+2	Petrov Petr Petrovich	Moscow
+3	Sidorov Sidor 	Kazan
+4	Ivanova Anna Sergeevna	Moscow
+5	Kuznetsov Oleg Andreevich	SPb
+6	Smirnova Elena Viktorovna	Kazan
+7	Petrov Pavel Petrovich	SPb
+8	Fedorov Fedor 	Moscow
+Familiya	Summa_pokupok	NDS_20	Summa_s_NDS	Summa_v_tysyachah
+Ivanova	43000.00	8600.0000	51600.0000	43.00
+Ivanov	15000.00	3000.0000	18000.0000	15.00
+Smirnova	12000.00	2400.0000	14400.0000	12.00
+Petrov	9800.00	1960.0000	11760.0000	9.80
+Petrov	8200.50	1640.1000	9840.6000	8.20
+Kuznetsov	7500.00	1500.0000	9000.0000	7.50
+Fedorov	500.00	100.0000	600.0000	0.50
+Sidorov	0.00	0.0000	0.0000	0.00
+mysql -u root lab1_subd < sql/03_distinct.sql
+Gorod
+Moscow
+Kazan
+SPb
+Familiya
+Ivanov
+Petrov
+Sidorov
+Ivanova
+Kuznetsov
+Smirnova
+Fedorov
+Unikalnyh_gorodov	Unikalnyh_familiy
+3	7
+Gorod	Klientov	Itogo_pokupok	Sredniy_chek
+Moscow	4	66700.50	16675.125000
+SPb	2	17300.00	8650.000000
+Kazan	2	12000.00	6000.000000
+mysql -u root lab1_subd < sql/04_range_order.sql
+Familiya	Imya	Summa_pokupok
+Ivanova	Anna	43000.00
+Ivanov	Ivan	15000.00
+Smirnova	Elena	12000.00
+Petrov	Pavel	9800.00
+Petrov	Petr	8200.50
+Kuznetsov	Oleg	7500.00
+Fedorov	Fedor	500.00
+Sidorov	Sidor	0.00
+Familiya	Imya	Gorod	Summa_pokupok
+Smirnova	Elena	Kazan	12000.00
+Sidorov	Sidor	Kazan	0.00
+Ivanova	Anna	Moscow	43000.00
+Ivanov	Ivan	Moscow	15000.00
+Petrov	Petr	Moscow	8200.50
+Fedorov	Fedor	Moscow	500.00
+Petrov	Pavel	SPb	9800.00
+Kuznetsov	Oleg	SPb	7500.00
+Familiya	Imya	Summa_pokupok
+Ivanova	Anna	43000.00
+Ivanov	Ivan	15000.00
+Smirnova	Elena	12000.00
+Familiya	Imya	Summa_pokupok
+Smirnova	Elena	12000.00
+Petrov	Pavel	9800.00
+Petrov	Petr	8200.50
+Familiya	Imya	Data_rozhd	Vozrast
+Kuznetsov	Oleg	1979-09-09	47
+Petrov	Petr	1985-11-03	41
+Petrov	Pavel	1988-03-30	38
+Ivanov	Ivan	1990-05-12	36
+Ivanova	Anna	1992-07-15	34
+Fedorov	Fedor	1995-12-25	30
+Sidorov	Sidor	1998-02-20	28
+Smirnova	Elena	2000-01-01	26
